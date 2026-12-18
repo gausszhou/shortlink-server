@@ -30,3 +30,23 @@ GET  /short?code=<your_short_code>  HTTP/1.1
 ```http
 GET /<your_short_code> HTTP/1.1
 ```
+
+## 数据库配置
+
+通过环境变量配置 MySQL，启动前必须设置 `DB_PASSWORD`：
+
+| 环境变量 | 说明 | 默认值 |
+| --- | --- | --- |
+| `DB_HOST` | 数据库主机 | `localhost` |
+| `DB_PORT` | 数据库端口 | `3306` |
+| `DB_USERNAME` | 数据库用户名 | `root` |
+| `DB_PASSWORD` | 数据库密码 | 必填 |
+| `DB_NAME` | 数据库名 | `shortlink` |
+
+```bash
+export DB_HOST=127.0.0.1
+export DB_USERNAME=root
+export DB_PASSWORD='your-password'
+export DB_NAME=shortlink
+pnpm start:dev
+```

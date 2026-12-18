@@ -8,16 +8,21 @@ import { UniqueCodeService } from './unique-code.service';
 import { ShortLongMap } from './entities/ShortLongMap';
 import { ShortLongMapService } from './short-long-map.service';
 
+const dbPassword = process.env.DB_PASSWORD;
+if (!dbPassword) {
+  throw new Error('缺少环境变量 DB_PASSWORD，请先配置数据库密码');
+}
+
 @Module({
   imports: [
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: '192.168.4.198',
-      port: 3306,
-      username: 'root',
-      password:'***REMOVED***',
-      database: 'shortlink',
+      host: process.env.DB_HOST || 'localhost',
+      port: Number(process.env.DB_PORT || 3306),
+      username: process.env.DB_USERNAME || 'root',
+      password: dbPassword,
+      database: process.env.DB_NAME || 'shortlink',
       synchronize: true,
       logging: true,
       entities: [UniqueCode, ShortLongMap],
